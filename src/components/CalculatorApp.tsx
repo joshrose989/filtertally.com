@@ -66,11 +66,13 @@ export function CalculatorApp({
   heading,
   intro,
   headingLevel = "h1",
+  compactTop = false,
 }: {
   initialInput?: Partial<CalculatorInput>;
   heading?: string;
   intro?: string;
   headingLevel?: "h1" | "h2";
+  compactTop?: boolean;
 }) {
   const [input, setInput] = useState<CalculatorInput>({
     ...DEFAULT_INPUT,
@@ -155,10 +157,19 @@ export function CalculatorApp({
 
   return (
     <div className={compared.length > 0 ? "pb-8" : "pb-16"}>
-      <section id="calculator" className="wrap page-hero">
+      <section
+        id="calculator"
+        className={`wrap ${compactTop ? "calculator-compact pt-8 md:pt-10" : "page-hero"}`}
+      >
         <div className="hero-panel">
           <p className="eyebrow">Room sizing tool</p>
-          <HeadingTag className="serif mt-2 max-w-3xl text-4xl leading-[1.05] tracking-tight md:text-6xl">
+          <HeadingTag
+            className={`serif mt-2 max-w-3xl leading-[1.05] tracking-tight ${
+              compactTop
+                ? "text-3xl md:text-4xl"
+                : "text-4xl md:text-6xl"
+            }`}
+          >
             {heading ?? "Find the smoke CADR your room actually needs."}
           </HeadingTag>
           <p className="mt-4 max-w-2xl text-lg leading-7 text-muted">

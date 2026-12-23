@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { CoverageArticle } from "@/components/articles/CoverageArticle";
+import { CowayVsBlueairArticle } from "@/components/articles/CowayVsBlueairArticle";
+import { FilterCostArticle } from "@/components/articles/FilterCostArticle";
 import { HiddenCostArticle } from "@/components/articles/HiddenCostArticle";
+import { SmallRoomArticle } from "@/components/articles/SmallRoomArticle";
 import { ValuePicksArticle } from "@/components/articles/ValuePicksArticle";
 import { ARTICLES, type ArticleMeta } from "@/lib/articles";
 
@@ -18,6 +21,21 @@ const CALLOUTS: Record<string, { label: string; value: string; note: string }[]>
   "300-sq-ft-five-year-value": [
     { label: "Room", value: "300 sq ft", note: "8 ft ceilings" },
     { label: "Target", value: "192 CFM", note: "4.8 ACH smoke CADR" },
+    { label: "Ranking", value: "5-year cost", note: "ENERGY STAR models that meet" },
+  ],
+  "air-purifier-replacement-filter-cost": [
+    { label: "Catalog", value: "40 models", note: "ENERGY STAR V3.0 room air cleaners" },
+    { label: "Counted changes", value: "ceil(60 ÷ mo) − 1", note: "Starter filter is excluded" },
+    { label: "Duty cycle", value: "24 h/day", note: "Used for 5-year totals" },
+  ],
+  "coway-vs-blueair-5-year-cost": [
+    { label: "Coway", value: "12 models", note: "ENERGY STAR ozone listed at 0.0 ppb" },
+    { label: "Blueair", value: "8 models", note: "Ozone listed above 0 ppb" },
+    { label: "Compare", value: "5-year cost", note: "Small, mid-size, and large rooms" },
+  ],
+  "dorm-small-bedroom-nursery-air-purifier": [
+    { label: "Rooms", value: "120–200 sq ft", note: "Dorm, bedroom, and nursery sizes" },
+    { label: "Target", value: "4.8 ACH", note: "8 ft ceilings, smoke CADR" },
     { label: "Ranking", value: "5-year cost", note: "ENERGY STAR models that meet" },
   ],
 };
@@ -54,6 +72,15 @@ export function ArticlePage({ article }: { article: ArticleMeta }) {
         <HiddenCostArticle />
       ) : null}
       {article.slug === "300-sq-ft-five-year-value" ? <ValuePicksArticle /> : null}
+      {article.slug === "air-purifier-replacement-filter-cost" ? (
+        <FilterCostArticle />
+      ) : null}
+      {article.slug === "coway-vs-blueair-5-year-cost" ? (
+        <CowayVsBlueairArticle />
+      ) : null}
+      {article.slug === "dorm-small-bedroom-nursery-air-purifier" ? (
+        <SmallRoomArticle />
+      ) : null}
       <aside className="card mt-10 p-5 md:p-6">
         <p className="eyebrow">Keep reading</p>
         <ul className="mt-3 space-y-2 text-sm">

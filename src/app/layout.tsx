@@ -49,6 +49,10 @@ export default function RootLayout({
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="impact-site-verification"
+          {...{ value: "ebfb6fc5-c3cd-4e60-8a70-10992a6dfb10" }}
+        />
       </head>
       <body className={`${sans.variable} ${serif.variable} antialiased`}>
         <SiteHeader />

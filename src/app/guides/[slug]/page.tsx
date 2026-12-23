@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticlePage } from "@/components/ArticlePage";
 import { CalculatorApp } from "@/components/CalculatorApp";
+import { GuideCover } from "@/components/GuideCover";
 import { inputFromSquareFeet } from "@/lib/calc";
 import { ARTICLES, getArticle } from "@/lib/articles";
 import { GUIDES, getGuide } from "@/lib/guides";
@@ -65,7 +66,8 @@ export default async function GuidePage({
   return (
     <main>
       <section className="wrap page-hero">
-        <p className="eyebrow">{guide.eyebrow}</p>
+        <GuideCover slug={guide.slug} />
+        <p className="eyebrow mt-6">{guide.eyebrow}</p>
         <h1 className="serif mt-2 max-w-3xl text-4xl tracking-tight md:text-5xl">{guide.title}</h1>
         <p className="mt-3 max-w-2xl text-lg leading-7 text-muted">{guide.description}</p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GuideCover } from "@/components/GuideCover";
 import { CoverageArticle } from "@/components/articles/CoverageArticle";
 import { CowayVsBlueairArticle } from "@/components/articles/CowayVsBlueairArticle";
 import { FilterCostArticle } from "@/components/articles/FilterCostArticle";
@@ -45,7 +46,8 @@ export function ArticlePage({ article }: { article: ArticleMeta }) {
 
   return (
     <main className="article wrap page-hero pb-12">
-      <p className="eyebrow">{article.eyebrow}</p>
+      <GuideCover slug={article.slug} />
+      <p className="eyebrow mt-6">{article.eyebrow}</p>
       <h1 className="serif mt-2 max-w-4xl text-4xl tracking-tight md:text-5xl">
         {article.title}
       </h1>

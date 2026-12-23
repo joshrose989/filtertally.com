@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CalculatorApp } from "@/components/CalculatorApp";
+import { HomeHero } from "@/components/HomeHero";
+import { LifestylePhoto } from "@/components/LifestylePhoto";
+import { RoomLifestyleCards } from "@/components/RoomLifestyleCards";
 import { DATASET, MODELS } from "@/lib/catalog";
 import { ARTICLES } from "@/lib/articles";
 import { GUIDES, ROOM_SIZES, roomSizeSlug } from "@/lib/guides";
+import { coverForSlug } from "@/lib/photos";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -28,7 +32,14 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <CalculatorApp />
+      <HomeHero />
+      <CalculatorApp
+        headingLevel="h2"
+        compactTop
+        heading="CADR & 5-year true cost calculator"
+        intro="Enter the room, pick a target air-change rate, and get the minimum smoke CADR from the standard AHAM formula. Then compare ENERGY STAR certified models by 5-year true cost."
+      />
+      <RoomLifestyleCards />
       <section className="wrap mt-14 grid gap-4 md:grid-cols-3">
         <div className="card p-6">
           <p className="eyebrow">Catalog</p>
@@ -68,7 +79,7 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
-      <section className="wrap mt-12">
+      <section className="wrap mt-12 pb-4">
         <p className="eyebrow">Articles</p>
         <h2 className="serif mt-2 text-3xl tracking-tight md:text-4xl">
           Read the math behind the ratings
@@ -78,11 +89,16 @@ export default function HomePage() {
             <Link
               key={article.slug}
               href={`/guides/${article.slug}`}
-              className="card block p-6 no-underline"
+              className="card article-card overflow-hidden no-underline"
             >
-              <p className="eyebrow">{article.eyebrow}</p>
-              <h3 className="serif mt-2 text-2xl leading-tight">{article.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted">{article.description}</p>
+              <div className="article-card-photo">
+                <LifestylePhoto photo={coverForSlug(article.slug)} />
+              </div>
+              <div className="p-6">
+                <p className="eyebrow">{article.eyebrow}</p>
+                <h3 className="serif mt-2 text-2xl leading-tight">{article.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{article.description}</p>
+              </div>
             </Link>
           ))}
         </div>

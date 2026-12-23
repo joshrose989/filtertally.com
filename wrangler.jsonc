@@ -5,5 +5,9 @@
     "directory": "./out",
     "not_found_handling": "404-page"
   },
-  "previews": {}
+  "previews": {},
+  "routes": [
+    { "pattern": "filtertally.com", "custom_domain": true },
+    { "pattern": "www.filtertally.com", "custom_domain": true }
+  ]
 }

@@ -9,14 +9,18 @@ function readAffiliateId(...keys: string[]): string {
 }
 
 /**
- * Drop-in affiliate IDs. Leave empty to emit plain retailer links.
+ * Amazon Associates tracking ID. Env vars override this default at build time.
  * NEXT_PUBLIC_ aliases exist so client-rendered buttons can read the same values.
  */
-export const AMAZON_AFFILIATE_TAG = readAffiliateId(
-  "NEXT_PUBLIC_AMAZON_AFFILIATE_TAG",
-  "AMAZON_AFFILIATE_TAG",
-);
+const DEFAULT_AMAZON_AFFILIATE_TAG = "filtertally-20";
 
+export const AMAZON_AFFILIATE_TAG =
+  readAffiliateId(
+    "NEXT_PUBLIC_AMAZON_AFFILIATE_TAG",
+    "AMAZON_AFFILIATE_TAG",
+  ) || DEFAULT_AMAZON_AFFILIATE_TAG;
+
+/** Leave empty until a Sylvane affiliate ID is available. */
 export const SYLVANE_AFFILIATE_ID = readAffiliateId(
   "NEXT_PUBLIC_SYLVANE_AFFILIATE_ID",
   "SYLVANE_AFFILIATE_ID",

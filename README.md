@@ -26,9 +26,12 @@ npm run build
 
 ## Affiliate IDs
 
-Retailer buttons are plain search links by default. Set either of these at build time to turn on tracking:
+Amazon search links use the default Associates tag `filtertally-20`. Override it at build time with either:
 
 - `AMAZON_AFFILIATE_TAG` or `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG`
+
+Sylvane stays untagged until an ID is set:
+
 - `SYLVANE_AFFILIATE_ID` or `NEXT_PUBLIC_SYLVANE_AFFILIATE_ID`
 
-Empty values append no query parameters. When the Amazon tag is non-empty, Amazon links include `tag=` and the footer shows the Amazon Associates disclosure.
+When the Amazon tag is non-empty, Amazon links include `tag=` and the footer shows the Amazon Associates disclosure. Empty Sylvane values append no query parameters.

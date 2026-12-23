@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CalculatorApp } from "@/components/CalculatorApp";
+import { CostBar } from "@/components/CostBar";
 import { calculateRoom, inputFromSquareFeet } from "@/lib/calc";
 import { modelTitle, topValuePicks } from "@/lib/catalog";
 import { formatCadr, formatMoney, formatNumber } from "@/lib/format";
@@ -40,9 +41,9 @@ export default async function RoomSizePage({
 
   return (
     <main>
-      <section className="wrap pt-10">
+      <section className="wrap page-hero">
         <p className="eyebrow">Room-size guide</p>
-        <h1 className="serif mt-2 max-w-3xl text-4xl tracking-tight">
+        <h1 className="serif mt-2 max-w-3xl text-4xl tracking-tight md:text-5xl">
           Air purifier CADR for a {size} sq ft room
         </h1>
         <p className="mt-3 max-w-2xl text-lg leading-7 text-muted">
@@ -51,21 +52,38 @@ export default async function RoomSizePage({
           {formatCadr(room.requiredSmokeCadr)} of smoke CADR. The calculator
           below is prefilled for that room.
         </p>
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          <div className="card p-4">
+            <p className="text-xs font-bold uppercase tracking-wide text-muted">Floor area</p>
+            <p className="serif num mt-2 text-3xl">{size} sq ft</p>
+          </div>
+          <div className="card p-4">
+            <p className="text-xs font-bold uppercase tracking-wide text-muted">Room volume</p>
+            <p className="serif num mt-2 text-3xl">{formatNumber(room.volumeCuFt)} cu ft</p>
+          </div>
+          <div className="card p-4">
+            <p className="text-xs font-bold uppercase tracking-wide text-muted">Required smoke CADR</p>
+            <p className="serif num mt-2 text-3xl">{formatCadr(room.requiredSmokeCadr)}</p>
+          </div>
+        </div>
         <div className="mt-6 grid gap-3 md:grid-cols-2">
           {picks.map((pick) => (
             <a
               key={pick.model.slug}
               href={`/models/${pick.model.slug}`}
-              className="card p-4 no-underline"
+              className="card p-5 no-underline"
             >
               <p className="text-xs font-bold uppercase tracking-wide text-teal">
                 {pick.bestValue ? "Best 5-year value" : "Meets target"}
               </p>
               <p className="serif mt-1 text-2xl">{modelTitle(pick.model)}</p>
-              <p className="mt-1 text-sm text-muted">
+              <p className="num mt-1 text-sm text-muted">
                 Smoke {formatCadr(pick.model.smokeCadr)} · 5-year{" "}
                 {formatMoney(pick.cost.total5yr)}
               </p>
+              <div className="mt-3">
+                <CostBar cost={pick.cost} />
+              </div>
             </a>
           ))}
         </div>

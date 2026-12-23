@@ -33,6 +33,13 @@ export default async function ModelPage({
   const model = getModel(slug);
   if (!model) notFound();
 
+  const highlights = [
+    ["Smoke CADR", formatCadr(model.smokeCadr)],
+    ["Certified room", `${formatNumber(model.roomSizeSqFt)} sq ft`],
+    ["Annual energy", `${formatNumber(model.annualKwh, 1)} kWh/yr`],
+    ["Est. street price", formatMoney(model.estimatedStreetPrice)],
+  ];
+
   const specs = [
     ["ENERGY STAR ID", String(model.energyStarId)],
     ["ENERGY STAR model number", model.energyStarModelNumber],
@@ -65,23 +72,37 @@ export default async function ModelPage({
   ];
 
   return (
-    <main className="wrap py-10">
+    <main className="wrap page-hero pb-12">
       <p className="eyebrow">Model detail</p>
-      <h1 className="serif mt-2 text-4xl tracking-tight">{modelTitle(model)}</h1>
-      <p className="mt-2 text-muted">
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <span className="badge badge-star">ENERGY STAR certified</span>
+        {model.mostEfficient ? (
+          <span className="badge badge-meets">Most Efficient</span>
+        ) : null}
+      </div>
+      <h1 className="serif mt-3 text-4xl tracking-tight md:text-5xl">{modelTitle(model)}</h1>
+      <p className="mt-3 max-w-2xl text-lg leading-7 text-muted">
         {model.brand} {model.modelNumber}. Performance figures below are from the
         EPA {DATASET.name} listing. Prices and filter intervals are estimates.
       </p>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {highlights.map(([label, value]) => (
+          <div key={label} className="card p-4">
+            <p className="text-xs font-bold uppercase tracking-wide text-muted">{label}</p>
+            <p className="serif num mt-2 text-3xl">{value}</p>
+          </div>
+        ))}
+      </div>
       <div className="mt-6">
         <ModelCostPanel model={model} />
       </div>
-      <section className="card mt-6 p-5">
+      <section className="card mt-6 p-5 md:p-6">
         <h2 className="serif text-2xl">ENERGY STAR specifications</h2>
         <dl className="mt-4 grid gap-3 sm:grid-cols-2">
           {specs.map(([label, value]) => (
-            <div key={label} className="rounded-2xl bg-paper px-3 py-2">
+            <div key={label} className="rounded-2xl bg-paper px-3 py-2.5">
               <dt className="text-xs font-semibold text-muted">{label}</dt>
-              <dd className="mt-1 font-semibold">{value}</dd>
+              <dd className="num mt-1 font-semibold">{value}</dd>
             </div>
           ))}
         </dl>

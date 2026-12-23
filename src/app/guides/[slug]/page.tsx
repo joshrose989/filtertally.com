@@ -64,14 +64,14 @@ export default async function GuidePage({
 
   return (
     <main>
-      <section className="wrap pt-10">
+      <section className="wrap page-hero">
         <p className="eyebrow">{guide.eyebrow}</p>
-        <h1 className="serif mt-2 max-w-3xl text-4xl tracking-tight">{guide.title}</h1>
+        <h1 className="serif mt-2 max-w-3xl text-4xl tracking-tight md:text-5xl">{guide.title}</h1>
         <p className="mt-3 max-w-2xl text-lg leading-7 text-muted">{guide.description}</p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {guide.sections.map((section) => (
             <article key={section.heading} className="card p-5">
-              <h2 className="serif text-2xl">{section.heading}</h2>
+              <h2 className="serif text-2xl leading-tight">{section.heading}</h2>
               <p className="mt-2 text-sm leading-6 text-muted">{section.body}</p>
             </article>
           ))}

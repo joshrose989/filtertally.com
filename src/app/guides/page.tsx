@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 
 export default function GuidesIndexPage() {
   return (
-    <main className="wrap py-10">
+    <main className="wrap page-hero pb-12">
       <p className="eyebrow">Guides</p>
-      <h1 className="serif mt-2 text-4xl tracking-tight">
+      <h1 className="serif mt-2 text-4xl tracking-tight md:text-5xl">
         CADR, ACH, and 5-year cost guides
       </h1>
       <p className="mt-3 max-w-2xl text-lg leading-7 text-muted">
@@ -27,17 +27,17 @@ export default function GuidesIndexPage() {
           <Link
             key={article.slug}
             href={`/guides/${article.slug}`}
-            className="card block p-5 no-underline"
+            className="card block p-6 no-underline"
           >
             <p className="eyebrow">{article.eyebrow}</p>
-            <h2 className="serif mt-2 text-2xl">{article.title}</h2>
+            <h2 className="serif mt-2 text-2xl leading-tight md:text-3xl">{article.title}</h2>
             <p className="mt-2 text-sm leading-6 text-muted">{article.description}</p>
           </Link>
         ))}
       </section>
 
       <section className="mt-10 grid gap-4 md:grid-cols-2">
-        <div className="card p-5">
+        <div className="card p-6">
           <h2 className="serif text-2xl">Use-case calculators</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {GUIDES.map((guide) => (
@@ -47,7 +47,7 @@ export default function GuidesIndexPage() {
             ))}
           </ul>
         </div>
-        <div className="card p-5">
+        <div className="card p-6">
           <h2 className="serif text-2xl">Room-size pages</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {ROOM_SIZES.map((size) => (

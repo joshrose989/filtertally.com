@@ -4,18 +4,49 @@ import { HiddenCostArticle } from "@/components/articles/HiddenCostArticle";
 import { ValuePicksArticle } from "@/components/articles/ValuePicksArticle";
 import { ARTICLES, type ArticleMeta } from "@/lib/articles";
 
+const CALLOUTS: Record<string, { label: string; value: string; note: string }[]> = {
+  "why-1500-sq-ft-coverage-is-misleading": [
+    { label: "1 ACH coverage", value: "CADR × 7.5", note: "Typical marketing math" },
+    { label: "4.8 ACH sizing", value: "CADR × 1.56", note: "AHAM / ENERGY STAR rate" },
+    { label: "Coverage gap", value: "~5×", note: "Same CADR, smaller real room" },
+  ],
+  "hidden-cost-of-cheap-air-purifiers": [
+    { label: "What to compare", value: "5-year total", note: "Unit + filters + electricity" },
+    { label: "Duty cycle", value: "24 h/day", note: "Article default runtime" },
+    { label: "Power rate", value: "$0.16/kWh", note: "Used in the tables below" },
+  ],
+  "300-sq-ft-five-year-value": [
+    { label: "Room", value: "300 sq ft", note: "8 ft ceilings" },
+    { label: "Target", value: "192 CFM", note: "4.8 ACH smoke CADR" },
+    { label: "Ranking", value: "5-year cost", note: "ENERGY STAR models that meet" },
+  ],
+};
+
 export function ArticlePage({ article }: { article: ArticleMeta }) {
+  const callouts = CALLOUTS[article.slug] ?? [];
+
   return (
-    <main className="article wrap py-10">
+    <main className="article wrap page-hero pb-12">
       <p className="eyebrow">{article.eyebrow}</p>
-      <h1 className="serif mt-2 text-4xl tracking-tight md:text-5xl">
+      <h1 className="serif mt-2 max-w-4xl text-4xl tracking-tight md:text-5xl">
         {article.title}
       </h1>
-      <p className="mt-4 text-lg leading-7 text-muted">{article.description}</p>
+      <p className="mt-4 max-w-3xl text-lg leading-7 text-muted">{article.description}</p>
       <p className="mt-3 text-sm text-muted">
         Numbers below are calculated from the bundled ENERGY STAR V3.0 catalog.
         Street prices and filter costs are estimates.
       </p>
+      {callouts.length > 0 ? (
+        <div className="stat-callout md:grid-cols-3">
+          {callouts.map((item) => (
+            <div key={item.label} className="stat-callout-item">
+              <p className="text-xs font-bold uppercase tracking-wide text-muted">{item.label}</p>
+              <p className="serif num mt-2 text-3xl">{item.value}</p>
+              <p className="mt-1 text-sm text-muted">{item.note}</p>
+            </div>
+          ))}
+        </div>
+      ) : null}
       {article.slug === "why-1500-sq-ft-coverage-is-misleading" ? (
         <CoverageArticle />
       ) : null}
@@ -23,7 +54,7 @@ export function ArticlePage({ article }: { article: ArticleMeta }) {
         <HiddenCostArticle />
       ) : null}
       {article.slug === "300-sq-ft-five-year-value" ? <ValuePicksArticle /> : null}
-      <aside className="card mt-10 p-5">
+      <aside className="card mt-10 p-5 md:p-6">
         <p className="eyebrow">Keep reading</p>
         <ul className="mt-3 space-y-2 text-sm">
           {ARTICLES.filter((item) => item.slug !== article.slug).map((item) => (

@@ -30,7 +30,7 @@ export default function HomePage() {
       />
       <CalculatorApp />
       <section className="wrap mt-14 grid gap-4 md:grid-cols-3">
-        <div className="card p-5">
+        <div className="card p-6">
           <p className="eyebrow">Catalog</p>
           <h2 className="serif mt-2 text-2xl">{MODELS.length} certified models</h2>
           <p className="mt-2 text-sm leading-6 text-muted">
@@ -43,7 +43,7 @@ export default function HomePage() {
             Browse the catalog
           </Link>
         </div>
-        <div className="card p-5">
+        <div className="card p-6">
           <p className="eyebrow">Room sizes</p>
           <h2 className="serif mt-2 text-2xl">Start from floor area</h2>
           <ul className="mt-3 space-y-2 text-sm">
@@ -56,7 +56,7 @@ export default function HomePage() {
             ))}
           </ul>
         </div>
-        <div className="card p-5">
+        <div className="card p-6">
           <p className="eyebrow">Guides</p>
           <h2 className="serif mt-2 text-2xl">Size for the job</h2>
           <ul className="mt-3 space-y-2 text-sm">
@@ -68,9 +68,9 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
-      <section className="wrap mt-10">
+      <section className="wrap mt-12">
         <p className="eyebrow">Articles</p>
-        <h2 className="serif mt-2 text-3xl tracking-tight">
+        <h2 className="serif mt-2 text-3xl tracking-tight md:text-4xl">
           Read the math behind the ratings
         </h2>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
@@ -78,10 +78,10 @@ export default function HomePage() {
             <Link
               key={article.slug}
               href={`/guides/${article.slug}`}
-              className="card block p-5 no-underline"
+              className="card block p-6 no-underline"
             >
               <p className="eyebrow">{article.eyebrow}</p>
-              <h3 className="serif mt-2 text-2xl">{article.title}</h3>
+              <h3 className="serif mt-2 text-2xl leading-tight">{article.title}</h3>
               <p className="mt-2 text-sm leading-6 text-muted">{article.description}</p>
             </Link>
           ))}

@@ -41,6 +41,29 @@ export const ARTICLES: ArticleMeta[] = [
       "Side-by-side CADR, annual kWh, estimated upfront price, and 5-year true cost for popular certified models that can serve a 300 sq ft room.",
     eyebrow: "Head-to-head",
   },
+  {
+    slug: "air-purifier-replacement-filter-cost",
+    title:
+      "Air Purifier Replacement Filter Cost: 5-Year Filter Spend for 40 ENERGY STAR Models",
+    description:
+      "Compare estimated replacement-filter cost over five years for 40 ENERGY STAR certified room air cleaners, including filter price, change interval, and share of 5-year cost.",
+    eyebrow: "Ownership cost",
+  },
+  {
+    slug: "coway-vs-blueair-5-year-cost",
+    title: "Coway vs Blueair: 5-Year Cost Comparison of ENERGY STAR Models",
+    description:
+      "Compare Coway and Blueair room air cleaners by smoke CADR, certified room size, estimated filter cost, electricity, and 5-year true cost using ENERGY STAR V3.0 data.",
+    eyebrow: "Head-to-head",
+  },
+  {
+    slug: "dorm-small-bedroom-nursery-air-purifier",
+    title:
+      "Air Purifier for a Dorm Room, Small Bedroom, or Nursery: CADR and 5-Year Cost",
+    description:
+      "See which ENERGY STAR certified air purifiers meet 120, 150, and 200 sq ft rooms at 4.8 ACH, and compare estimated 5-year cost, filter cost, electricity, and ozone.",
+    eyebrow: "Use case",
+  },
 ];
 
 export function getArticle(slug: string): ArticleMeta | undefined {

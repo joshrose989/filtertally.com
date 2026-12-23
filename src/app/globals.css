@@ -433,19 +433,19 @@ a:focus-visible,
   margin-top: 2rem;
 }
 
-.article-body p,
-.article-body h2 {
+.article-body > p,
+.article-body > h2 {
   max-width: 46rem;
 }
 
-.article-body p {
+.article-body > p {
   margin-top: 1rem;
   line-height: 1.75;
   color: #33404a;
   font-size: 1.05rem;
 }
 
-.article-body h2 {
+.article-body > h2 {
   margin-top: 2.2rem;
   font-family: var(--font-serif), Fraunces, serif;
   font-size: 1.95rem;
@@ -455,6 +455,24 @@ a:focus-visible,
 .article-body a {
   color: var(--teal-dark);
   text-underline-offset: 3px;
+}
+
+.article-body ul,
+.article-body ol {
+  margin-top: 1rem;
+  max-width: 46rem;
+  padding-left: 1.25rem;
+  color: #33404a;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.article-body li + li {
+  margin-top: 0.55rem;
+}
+
+.article-body strong {
+  color: var(--ink);
 }
 
 .stat-callout {

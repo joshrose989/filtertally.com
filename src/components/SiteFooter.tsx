@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import { amazonAffiliateEnabled, SYLVANE_AFFILIATE_ID } from "@/lib/affiliate";
 import { ARTICLES } from "@/lib/articles";
 import { DATASET } from "@/lib/catalog";
@@ -6,11 +7,11 @@ import { GUIDES, ROOM_SIZES, roomSizeSlug } from "@/lib/guides";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-line bg-[#f1ece3]">
-      <div className="wrap grid gap-8 py-10 md:grid-cols-3">
+    <footer className="mt-16 border-t border-line bg-[#ebe6db]">
+      <div className="wrap grid gap-8 py-12 md:grid-cols-3">
         <div>
-          <p className="serif text-2xl">FilterTally</p>
-          <p className="mt-1 text-sm text-muted">
+          <Logo compact />
+          <p className="mt-3 text-sm text-muted">
             Air purifier room sizing & 5-year true cost calculator
           </p>
           <p className="mt-2 text-sm leading-6 text-muted">
@@ -21,7 +22,7 @@ export function SiteFooter() {
         </div>
         <div>
           <p className="text-sm font-bold">Room-size guides</p>
-          <ul className="mt-2 space-y-1 text-sm">
+          <ul className="mt-3 space-y-1.5 text-sm">
             {ROOM_SIZES.map((size) => (
               <li key={size}>
                 <Link href={`/room-size/${roomSizeSlug(size)}`}>
@@ -33,7 +34,7 @@ export function SiteFooter() {
         </div>
         <div>
           <p className="text-sm font-bold">Guides and articles</p>
-          <ul className="mt-2 space-y-1 text-sm">
+          <ul className="mt-3 space-y-1.5 text-sm">
             {ARTICLES.map((article) => (
               <li key={article.slug}>
                 <Link href={`/guides/${article.slug}`}>{article.title}</Link>

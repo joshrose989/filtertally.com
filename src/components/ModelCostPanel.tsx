@@ -31,7 +31,7 @@ export function ModelCostPanel({ model }: { model: AirCleaner }) {
 
   return (
     <div className="grid gap-5 lg:grid-cols-2">
-      <div className="card p-5">
+      <div className="card card-elevated p-5 md:p-6">
         <p className="eyebrow">5-year cost for a sample room</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <DraftField
@@ -56,32 +56,32 @@ export function ModelCostPanel({ model }: { model: AirCleaner }) {
             onChange={setHours}
           />
         </div>
-        <p className="mt-4 text-sm text-muted">
+        <p className="mt-4 text-sm leading-6 text-muted">
           Assumes 8 ft ceilings and the 4.8 ACH allergy benchmark. Required smoke
           CADR for this room: {formatNumber(room.requiredSmokeCadr, 0)} CFM.
           Delivered ACH: {formatAch(cost.deliveredAch)}.
         </p>
-        <p className="serif mt-4 text-4xl">{formatMoney(cost.total5yr)}</p>
+        <p className="serif num mt-4 text-4xl md:text-5xl">{formatMoney(cost.total5yr)}</p>
         <p className="text-sm text-muted">Estimated 5-year true cost</p>
         <div className="mt-4">
           <CostBar cost={cost} />
         </div>
         <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-          <div>
+          <div className="rounded-2xl bg-paper px-3 py-2">
             <dt className="text-muted">Upfront estimate</dt>
-            <dd className="font-bold">{formatMoney(cost.upfront)}</dd>
+            <dd className="num font-bold">{formatMoney(cost.upfront)}</dd>
           </div>
-          <div>
+          <div className="rounded-2xl bg-paper px-3 py-2">
             <dt className="text-muted">5-year filters</dt>
-            <dd className="font-bold">{formatMoney(cost.filters5yr)}</dd>
+            <dd className="num font-bold">{formatMoney(cost.filters5yr)}</dd>
           </div>
-          <div>
+          <div className="rounded-2xl bg-paper px-3 py-2">
             <dt className="text-muted">5-year electricity</dt>
-            <dd className="font-bold">{formatMoney(cost.electricity5yr)}</dd>
+            <dd className="num font-bold">{formatMoney(cost.electricity5yr)}</dd>
           </div>
-          <div>
+          <div className="rounded-2xl bg-paper px-3 py-2">
             <dt className="text-muted">Filter replacements</dt>
-            <dd className="font-bold">{cost.filterReplacements}</dd>
+            <dd className="num font-bold">{cost.filterReplacements}</dd>
           </div>
         </dl>
         <div className="mt-5">
@@ -89,9 +89,9 @@ export function ModelCostPanel({ model }: { model: AirCleaner }) {
         </div>
       </div>
 
-      <div className="card p-5">
+      <div className="card p-5 md:p-6">
         <p className="eyebrow">Room-size ACH chart</p>
-        <p className="mt-2 text-sm text-muted">
+        <p className="mt-2 text-sm leading-6 text-muted">
           Delivered air changes per hour at 8 ft ceilings, using this model’s
           ENERGY STAR smoke CADR.
         </p>
@@ -104,13 +104,10 @@ export function ModelCostPanel({ model }: { model: AirCleaner }) {
               <div key={size}>
                 <div className="mb-1 flex justify-between text-sm">
                   <span>{size} sq ft</span>
-                  <span className="font-bold">{formatAch(ach)}</span>
+                  <span className="num font-bold">{formatAch(ach)}</span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-paper-2">
-                  <div
-                    className="h-full rounded-full bg-teal"
-                    style={{ width: `${width}%` }}
-                  />
+                <div className="meter">
+                  <span style={{ width: `${width}%` }} />
                 </div>
               </div>
             );

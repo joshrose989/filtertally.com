@@ -14,12 +14,12 @@ export default function ModelsPage() {
   const models = [...MODELS].sort((a, b) => b.smokeCadr - a.smokeCadr);
 
   return (
-    <main className="wrap py-10">
+    <main className="wrap page-hero pb-12">
       <p className="eyebrow">Catalog</p>
-      <h1 className="serif mt-2 text-4xl tracking-tight">
+      <h1 className="serif mt-2 text-4xl tracking-tight md:text-5xl">
         Certified models in this calculator
       </h1>
-      <p className="mt-3 max-w-2xl text-muted">
+      <p className="mt-3 max-w-2xl text-lg leading-7 text-muted">
         {models.length} popular ENERGY STAR certified room air cleaners. CADR,
         certified room size, and annual kWh are from the EPA {DATASET.name}{" "}
         dataset. Prices are estimates.
@@ -29,18 +29,33 @@ export default function ModelsPage() {
           <Link
             key={model.slug}
             href={`/models/${model.slug}`}
-            className="card flex flex-col gap-2 p-4 no-underline md:flex-row md:items-center md:justify-between"
+            className="card flex flex-col gap-3 p-5 no-underline md:flex-row md:items-center md:justify-between"
           >
             <div>
-              <p className="serif text-2xl">{modelTitle(model)}</p>
+              <div className="flex flex-wrap gap-2">
+                <span className="badge badge-star">ENERGY STAR</span>
+                {model.mostEfficient ? (
+                  <span className="badge badge-meets">Most Efficient</span>
+                ) : null}
+              </div>
+              <p className="serif mt-2 text-2xl">{modelTitle(model)}</p>
               <p className="text-sm text-muted">
                 {model.modelNumber} · certified room {formatNumber(model.roomSizeSqFt)} sq ft
               </p>
             </div>
-            <div className="flex flex-wrap gap-4 text-sm">
-              <span>Smoke {formatCadr(model.smokeCadr)}</span>
-              <span>{formatNumber(model.annualKwh, 0)} kWh/yr</span>
-              <span>Est. {formatMoney(model.estimatedStreetPrice)}</span>
+            <div className="grid grid-cols-3 gap-3 text-sm md:min-w-[22rem]">
+              <span className="rounded-2xl bg-paper px-3 py-2">
+                <span className="block text-xs font-semibold text-muted">Smoke</span>
+                <span className="num font-bold">{formatCadr(model.smokeCadr)}</span>
+              </span>
+              <span className="rounded-2xl bg-paper px-3 py-2">
+                <span className="block text-xs font-semibold text-muted">Energy</span>
+                <span className="num font-bold">{formatNumber(model.annualKwh, 0)} kWh/yr</span>
+              </span>
+              <span className="rounded-2xl bg-paper px-3 py-2">
+                <span className="block text-xs font-semibold text-muted">Est. price</span>
+                <span className="num font-bold">{formatMoney(model.estimatedStreetPrice)}</span>
+              </span>
             </div>
           </Link>
         ))}

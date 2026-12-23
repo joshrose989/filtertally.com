@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Newsreader, Source_Sans_3 } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
@@ -10,12 +10,12 @@ import {
 } from "@/lib/site";
 import "./globals.css";
 
-const sans = Source_Sans_3({
+const sans = Manrope({
   subsets: ["latin"],
   variable: "--font-sans",
 });
 
-const serif = Newsreader({
+const serif = Fraunces({
   subsets: ["latin"],
   variable: "--font-serif",
 });

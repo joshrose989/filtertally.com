@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { amazonAffiliateEnabled } from "@/lib/affiliate";
+import { amazonAffiliateEnabled, SYLVANE_AFFILIATE_ID } from "@/lib/affiliate";
 import { ARTICLES } from "@/lib/articles";
 import { DATASET } from "@/lib/catalog";
 import { GUIDES, ROOM_SIZES, roomSizeSlug } from "@/lib/guides";
@@ -65,8 +65,13 @@ export function SiteFooter() {
               {DATASET.name}
             </a>
             , dataset {DATASET.id}, retrieved {DATASET.retrieved}. Dataset last
-            updated {DATASET.updated}. Retailer buttons open plain search pages
-            unless an affiliate ID is configured.
+            updated {DATASET.updated}.{" "}
+            {amazonAffiliateEnabled()
+              ? "Amazon search links include the FilterTally Associates tag."
+              : "Amazon buttons open plain search pages unless an affiliate ID is configured."}{" "}
+            {SYLVANE_AFFILIATE_ID
+              ? "Sylvane search links include affiliate tracking."
+              : "Sylvane buttons open plain search pages unless an affiliate ID is configured."}
           </p>
           {amazonAffiliateEnabled() ? (
             <p>As an Amazon Associate I earn from qualifying purchases.</p>

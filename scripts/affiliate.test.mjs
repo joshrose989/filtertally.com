@@ -30,3 +30,10 @@ test("a non-empty Amazon tag is appended", () => {
     "https://www.amazon.com/s?k=Winix+C610&tag=example-20",
   );
 });
+
+test("the default FilterTally Amazon tag is appended with a single query string", () => {
+  const url = amazonSearchUrl("Winix C610", "filtertally-20");
+  assert.equal(url, "https://www.amazon.com/s?k=Winix+C610&tag=filtertally-20");
+  assert.equal(url.includes("??"), false);
+  assert.equal((url.match(/\?/g) ?? []).length, 1);
+});

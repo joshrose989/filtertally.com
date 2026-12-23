@@ -7,9 +7,11 @@ import {
 
 export function RetailerButtons({ query }: { query: string }) {
   const amazonRel = amazonAffiliateEnabled()
-    ? "noreferrer sponsored"
-    : "noreferrer";
-  const sylvaneRel = SYLVANE_AFFILIATE_ID ? "noreferrer sponsored" : "noreferrer";
+    ? "nofollow sponsored noopener noreferrer"
+    : "noopener noreferrer";
+  const sylvaneRel = SYLVANE_AFFILIATE_ID
+    ? "nofollow sponsored noopener noreferrer"
+    : "noopener noreferrer";
 
   return (
     <div className="flex flex-wrap gap-2">

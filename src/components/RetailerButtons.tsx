@@ -1,0 +1,34 @@
+import {
+  amazonAffiliateEnabled,
+  amazonSearchUrl,
+  sylvaneSearchUrl,
+  SYLVANE_AFFILIATE_ID,
+} from "@/lib/affiliate";
+
+export function RetailerButtons({ query }: { query: string }) {
+  const amazonRel = amazonAffiliateEnabled()
+    ? "noreferrer sponsored"
+    : "noreferrer";
+  const sylvaneRel = SYLVANE_AFFILIATE_ID ? "noreferrer sponsored" : "noreferrer";
+
+  return (
+    <div className="flex flex-wrap gap-2">
+      <a
+        className="btn btn-primary text-sm"
+        href={amazonSearchUrl(query)}
+        target="_blank"
+        rel={amazonRel}
+      >
+        Check Price on Amazon
+      </a>
+      <a
+        className="btn btn-secondary text-sm"
+        href={sylvaneSearchUrl(query)}
+        target="_blank"
+        rel={sylvaneRel}
+      >
+        Check Price on Sylvane
+      </a>
+    </div>
+  );
+}
